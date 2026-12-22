@@ -1,0 +1,258 @@
+[
+  {
+    "number": 1,
+    "question": "How many cleaned delivered orders, all 16 weeks?",
+    "query": "SELECT count(*) AS delivered_orders FROM delivered;",
+    "columns": [
+      "delivered_orders"
+    ],
+    "rows": [
+      {
+        "delivered_orders": 316981
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "question": "Rank cities by net GMV since launch.",
+    "query": "SELECT rank() OVER (ORDER BY sum(net_gmv) DESC) AS city_rank, city, round(sum(net_gmv),2) AS net_gmv_inr FROM launch_orders GROUP BY city ORDER BY city_rank;",
+    "columns": [
+      "city_rank",
+      "city",
+      "net_gmv_inr"
+    ],
+    "rows": [
+      {
+        "city_rank": 1,
+        "city": "Bengaluru",
+        "net_gmv_inr": 32123771.74
+      },
+      {
+        "city_rank": 2,
+        "city": "Mumbai",
+        "net_gmv_inr": 29164027.49
+      },
+      {
+        "city_rank": 3,
+        "city": "Gurugram",
+        "net_gmv_inr": 17017372.66
+      },
+      {
+        "city_rank": 4,
+        "city": "Hyderabad",
+        "net_gmv_inr": 16815852.52
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "question": "Share of orders since launch that are night orders.",
+    "query": "SELECT count(*) FILTER (WHERE hour_band='night') AS night_orders, count(*) AS all_orders, round(100.0*count(*) FILTER (WHERE hour_band='night')/count(*),4) AS night_share_pct FROM launch_orders;",
+    "columns": [
+      "night_orders",
+      "all_orders",
+      "night_share_pct"
+    ],
+    "rows": [
+      {
+        "night_orders": 29343,
+        "all_orders": 173726,
+        "night_share_pct": 16.8904
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "question": "Average GMV per night and day order since launch.",
+    "query": "SELECT hour_band, count(*) AS orders, round(avg(gmv),4) AS aov_inr FROM launch_orders GROUP BY hour_band ORDER BY hour_band;",
+    "columns": [
+      "hour_band",
+      "orders",
+      "aov_inr"
+    ],
+    "rows": [
+      {
+        "hour_band": "day",
+        "orders": 144383,
+        "aov_inr": 575.3008
+      },
+      {
+        "hour_band": "night",
+        "orders": 29343,
+        "aov_inr": 475.076
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "question": "On-time percentage for night and day since launch.",
+    "query": "SELECT hour_band, count(*) FILTER (WHERE delivered_minutes<=promised_minutes) AS on_time_orders, count(*) AS orders, round(100.0*count(*) FILTER (WHERE delivered_minutes<=promised_minutes)/count(*),4) AS on_time_pct FROM launch_orders GROUP BY hour_band ORDER BY hour_band;",
+    "columns": [
+      "hour_band",
+      "on_time_orders",
+      "orders",
+      "on_time_pct"
+    ],
+    "rows": [
+      {
+        "hour_band": "day",
+        "on_time_orders": 96136,
+        "orders": 144383,
+        "on_time_pct": 66.584
+      },
+      {
+        "hour_band": "night",
+        "on_time_orders": 23566,
+        "orders": 29343,
+        "on_time_pct": 80.3122
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "question": "Contribution margin per night and day order since launch.",
+    "query": "SELECT hour_band, orders, round(net_revenue,2) AS net_revenue_inr, round(rider_cost,2) AS rider_cost_inr, round(packaging_cost,2) AS packaging_cost_inr, round(store_cost,2) AS store_cost_inr, round(cm_per_order,4) AS cm_per_order_inr FROM contribution_by_band ORDER BY hour_band;",
+    "columns": [
+      "hour_band",
+      "orders",
+      "net_revenue_inr",
+      "rider_cost_inr",
+      "packaging_cost_inr",
+      "store_cost_inr",
+      "cm_per_order_inr"
+    ],
+    "rows": [
+      {
+        "hour_band": "day",
+        "orders": 144383,
+        "net_revenue_inr": 19736432.55,
+        "rider_cost_inr": 5026270.0,
+        "packaging_cost_inr": 1010681.0,
+        "store_cost_inr": 0.0,
+        "cm_per_order_inr": 94.8829
+      },
+      {
+        "hour_band": "night",
+        "orders": 29343,
+        "net_revenue_inr": 3253201.95,
+        "rider_cost_inr": 1701894.0,
+        "packaging_cost_inr": 205401.0,
+        "store_cost_inr": 2060800.0,
+        "cm_per_order_inr": -24.3633
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "question": "City with the most negative night contribution margin per order.",
+    "query": "SELECT city, night_orders, round(night_cm_per_order,4) AS cm_per_night_order_inr FROM contribution_by_city ORDER BY night_cm_per_order LIMIT 1;",
+    "columns": [
+      "city",
+      "night_orders",
+      "cm_per_night_order_inr"
+    ],
+    "rows": [
+      {
+        "city": "Hyderabad",
+        "night_orders": 5061,
+        "cm_per_night_order_inr": -54.6731
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "question": "Night repeat rate since launch.",
+    "query": "WITH customer_nights AS (SELECT customer_id, count(*) AS n FROM launch_orders WHERE hour_band='night' GROUP BY customer_id) SELECT count(*) AS night_customers, count(*) FILTER (WHERE n>=2) AS repeat_night_customers, round(100.0*count(*) FILTER (WHERE n>=2)/count(*),4) AS night_repeat_pct FROM customer_nights;",
+    "columns": [
+      "night_customers",
+      "repeat_night_customers",
+      "night_repeat_pct"
+    ],
+    "rows": [
+      {
+        "night_customers": 8968,
+        "repeat_night_customers": 7687,
+        "night_repeat_pct": 85.7159
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "question": "Refunded GMV as a percentage of GMV for night and day.",
+    "query": "SELECT hour_band, round(sum(refunded_gmv),2) AS refunded_gmv_inr, round(sum(gmv),2) AS gmv_inr, round(100.0*sum(refunded_gmv)/sum(gmv),4) AS refund_rate_pct FROM launch_orders GROUP BY hour_band ORDER BY hour_band;",
+    "columns": [
+      "hour_band",
+      "refunded_gmv_inr",
+      "gmv_inr",
+      "refund_rate_pct"
+    ],
+    "rows": [
+      {
+        "hour_band": "day",
+        "refunded_gmv_inr": 1503782.75,
+        "gmv_inr": 83063651.18,
+        "refund_rate_pct": 1.8104
+      },
+      {
+        "hour_band": "night",
+        "refunded_gmv_inr": 378998.28,
+        "gmv_inr": 13940154.26,
+        "refund_rate_pct": 2.7188
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "question": "Duplicate order rows removed.",
+    "query": "SELECT (SELECT count(*) FROM raw_orders)-(SELECT count(*) FROM deduplicated) AS duplicate_rows_removed;",
+    "columns": [
+      "duplicate_rows_removed"
+    ],
+    "rows": [
+      {
+        "duplicate_rows_removed": 3702
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "question": "Raw rows with UTC timestamps.",
+    "query": "SELECT count(*) AS utc_raw_rows FROM raw_orders WHERE ends_with(created_at,'Z');",
+    "columns": [
+      "utc_raw_rows"
+    ],
+    "rows": [
+      {
+        "utc_raw_rows": 102224
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "question": "Night orders per assigned user and free-delivery lift.",
+    "query": "SELECT experiment_group, assigned_users, night_orders, round(orders_per_assigned_user,6) AS night_orders_per_assigned_user, round(100.0*((SELECT orders_per_assigned_user FROM experiment_frequency WHERE experiment_group='free_delivery')/(SELECT orders_per_assigned_user FROM experiment_frequency WHERE experiment_group='control')-1),4) AS free_delivery_lift_pct FROM experiment_frequency ORDER BY experiment_group;",
+    "columns": [
+      "experiment_group",
+      "assigned_users",
+      "night_orders",
+      "night_orders_per_assigned_user",
+      "free_delivery_lift_pct"
+    ],
+    "rows": [
+      {
+        "experiment_group": "control",
+        "assigned_users": 20902,
+        "night_orders": 13589.0,
+        "night_orders_per_assigned_user": 0.650129,
+        "free_delivery_lift_pct": 14.855
+      },
+      {
+        "experiment_group": "free_delivery",
+        "assigned_users": 21098,
+        "night_orders": 15754.0,
+        "night_orders_per_assigned_user": 0.746706,
+        "free_delivery_lift_pct": 14.855
+      }
+    ]
+  }
+]

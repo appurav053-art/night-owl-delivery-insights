@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the dashboard a TanStack Start snapshot analysis: regenerate anonymized aggregate JSON with `analysis/build_analysis.py` from the supplied local CSV/JSON files, never ship raw customer/order identifiers or fetch data on page load. This makes the submitted numbers reproducible without a live database.
+- Keep business definitions and inferential calculations in the reproducible Python/SQL analysis; UI logic only selects generated filter summaries. This prevents chart filters from silently changing denominators or cost rules.
