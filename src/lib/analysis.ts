@@ -18,6 +18,14 @@ export function getSummary(f: Filters): Summary {
  if (!row) throw new Error('Unknown analysis filter combination');
  return row;
 }
+export function getTrend(f: Filters) {
+ return weeks.map(week => ({ week, day: getSummary({ ...f, week, band: 'day' }).orders, night: getSummary({ ...f, week, band: 'night' }).orders }));
+}
+export function filterScope(f: Filters) {
+ const dates = ['28 Sep–4 Oct', '5–11 Oct', '12–18 Oct', '19–25 Oct', '26 Oct–1 Nov', '2–8 Nov', '9–15 Nov', '16–22 Nov'];
+ const period = f.week === 'all' ? '28 Sep–22 Nov 2026' : `Week ${f.week} · ${dates[Number(f.week)-9] ?? ''} 2026`;
+ return `${f.city === 'all' ? 'All cities' : f.city} · ${f.band === 'all' ? 'Day & night' : f.band === 'night' ? 'Night (00:00–04:00 IST)' : 'Day (04:00–24:00 IST)'} · ${period} · ${f.group === 'all' ? 'Both groups' : f.group === 'control' ? 'Control' : 'Free delivery'}`;
+}
 export function getStores(f: Filters) {
  const grouped = new Map<string, { storeId: string; city: string; orders: number; gmv: number; cm: number }>();
  for (const cell of snapshot.stores) {
