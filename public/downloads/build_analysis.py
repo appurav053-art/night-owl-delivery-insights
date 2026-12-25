@@ -25,7 +25,8 @@ o['date']=o.placed_ist.dt.date
 night=o.hour_band.eq('night')
 counts=o.loc[night].groupby(['store_id','date']).order_id.transform('count')
 o['store_cost']=0.0
-o.loc[night,'store_cost']=2300.0/counts
+night_store_rate=float(c.execute('SELECT night_store_cost_per_store_per_night_inr FROM costs').fetchone()[0])
+o.loc[night,'store_cost']=night_store_rate/counts
 o['contribution']=o.contribution_before_store-o.store_cost
 # No empty store-nights in supplied input. Refuse to silently omit their costs on a new dataset.
 assert c.execute('SELECT count(*) FROM store_nights WHERE night_orders=0').fetchone()[0]==0, 'Add a separate empty-store-night ledger for a revised dataset'
@@ -101,7 +102,6 @@ srm=stats.chisquare([len(ctrl),len(free)],f_exp=[21000,21000])
 citytest=stats.chi2_contingency(citytab)
 experiment={'controlUsers':len(ctrl),'freeUsers':len(free),'metrics':metrics,'weekly':weekly,'balance':balance,'srmP':float(srm.pvalue),'cityBalanceP':float(citytest.pvalue),'cityAssignments':[{'city':city,'control':int(row['control']),'free':int(row['free_delivery'])} for city,row in citytab.iterrows()],'novelty':novelty,'method':'Intent-to-treat; all assigned users including zeros. Welch tests for user means; customer-clustered delta method for AOV and margin/order. Two-sided 95% CIs, no multiplicity correction. Store-night cost allocated by each group’s order share within the store-night.'}
 answers=[]
-sys.path.insert(0,'/tmp')
 # Queries are parsed from the checked SQL itself, not an external helper.
 chunks=(ROOT/'zippto_answers.sql').read_text().split('-- ANSWER QUERIES')[1].split('-- Q')[1:]
 for chunk in chunks:

@@ -11,3 +11,9 @@
 - [x] Clarify filter scope, trend context, report scope and copy failures.
 - [x] Make every navigation item discoverable and touch-friendly on phones.
 - [x] Verify mobile/desktop flows and inspect the downloaded report.
+
+## Pre-submission audit
+- [x] Reconcile margin accounting and explicitly document the refund assumption across SQL, dashboard and report.
+- [x] Independently verify experiment intervals, significance and paired weekly novelty analysis.
+- [x] Run cleaning, snapshot generation and report generation in a fresh Python environment.
+- [ ] Update the named GitHub repository once GitHub access is authorized (connection was declined).

@@ -41,6 +41,7 @@ add('UTC and city corrections','h2');add('102,224 raw legacy_pos rows end in Z a
 add('Contribution bridge, since launch','h2')
 table([['INR','Night','Day'],['Net GMV',fmt(night['netGmv']),fmt(day['netGmv'])],['Net revenue after discounts',fmt(night['revenue']),fmt(day['revenue'])],['Rider cost',fmt(night['rider']),fmt(day['rider'])],['Packaging cost',fmt(night['packaging']),fmt(day['packaging'])],['Store-night overhead',fmt(night['store']),fmt(day['store'])],['Contribution / order',fmt(night['cm']/night['orders']),fmt(day['cm']/day['orders'])]], [205,155,155])
 add('Revenue = 22% × (GMV − refunded GMV − discount) + delivery fee. Refunds are attributed to original order placement/city/hour band, not refund date, and do not create extra orders or fulfillment costs. All 16 enabled stores are charged ₹2,300 for all 56 nights, including zero-order nights; zero such empty nights occur in this input. Refund-only dates after 22 November do not extend store costs.','small')
+add('Refund assumption: the cost sheet does not specify refund recovery. We apply its 22% formula to net GMV, retain delivery fees and charge fulfillment once. Ignoring refunds gives −₹21.52/night order versus −₹24.36; the loss-making decision is unchanged.','small')
 new();heading('03 / RANDOMIZED EXPERIMENT','Frequency is not profitability.','Intent-to-treat: all 42,000 assignments, including customers with zero orders.')
 rows=[['Metric','Control','Free delivery','Difference [95% CI]','p-value']]
 for m in e['metrics']:

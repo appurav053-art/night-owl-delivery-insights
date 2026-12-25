@@ -46,6 +46,9 @@ WHERE placed_ist>=TIMESTAMP '2026-09-28 00:00:00';
 
 -- Refund-adjusted goods revenue follows the cost-sheet margin formula:
 -- 22% * (GMV - refunded GMV - discount) + delivery fee.
+-- The sheet states 22%*(GMV-discount)+fee but does not specify refund economics.
+-- Explicit assumption: apply the same 22% to original-order net GMV; do not
+-- subtract the full refund again or reverse delivery fees/fulfillment costs.
 CREATE OR REPLACE TABLE economics AS
 SELECT o.*, c.gross_margin_on_goods*(o.net_gmv-o.discount)+o.delivery_fee AS net_revenue,
  r.rider_cost_per_order AS rider_cost, c.packaging_cost_per_order AS packaging_cost,

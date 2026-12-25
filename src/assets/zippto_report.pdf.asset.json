@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "asset_id": "cdfc281c-9eb6-4b33-a826-2a33475ed7a8",
+  "asset_id": "0e3490dc-fcb0-4185-a8a1-75c14c3d8211",
   "project_id": "87c5250c-f58c-4caa-80e5-b3bdc45839f3",
-  "url": "/__l5e/assets-v1/cdfc281c-9eb6-4b33-a826-2a33475ed7a8/zippto_report_v2.pdf",
-  "r2_key": "a/v1/87c5250c-f58c-4caa-80e5-b3bdc45839f3/cdfc281c-9eb6-4b33-a826-2a33475ed7a8/zippto_report_v2.pdf",
-  "original_filename": "zippto_report_v2.pdf",
-  "size": 79948,
+  "url": "/__l5e/assets-v1/0e3490dc-fcb0-4185-a8a1-75c14c3d8211/zippto_report_audited.pdf",
+  "r2_key": "a/v1/87c5250c-f58c-4caa-80e5-b3bdc45839f3/0e3490dc-fcb0-4185-a8a1-75c14c3d8211/zippto_report_audited.pdf",
+  "original_filename": "zippto_report_audited.pdf",
+  "size": 80127,
   "content_type": "application/pdf",
-  "created_at": "2026-12-23T03:11:09Z"
+  "created_at": "2026-12-25T03:00:12Z"
 }
